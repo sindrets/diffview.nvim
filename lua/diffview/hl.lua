@@ -463,17 +463,13 @@ M.hl_links = {
   StatusBroken = "diffRemoved",
   StatusIgnored = "Comment",
   DiffAdd = "DiffAdd",
+  DiffAddAsDelete = "DiffDelete",
   DiffDelete = "DiffDelete",
   DiffChange = "DiffChange",
   DiffText = "DiffText",
 }
 
 function M.update_diff_hl()
-  local fg = M.get_fg("DiffDelete", true) or "NONE"
-  local bg = M.get_bg("DiffDelete", true) or "NONE"
-  local style = M.get_style("DiffDelete", true) or "NONE"
-
-  M.hi("DiffviewDiffAddAsDelete", { fg = fg, bg = bg, style = style })
   M.hi_link("DiffviewDiffDeleteDim", "Comment", { default = true })
 
   if config.get_config().enhanced_diff_hl then
